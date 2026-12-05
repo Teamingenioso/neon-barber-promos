@@ -93,6 +93,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 .g-btn:hover{border-color:var(--yellow)}
 .g-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;outline:0}
 .g-track::-webkit-scrollbar{display:none}
+.g-track{cursor:grab}
+.g-track.drag{scroll-snap-type:none;cursor:grabbing}
+.g-hint{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.78rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .4s}
+.g-hint.show{opacity:1}
+.g-top>.g-hint{pointer-events:none}
 .g-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:var(--bar-top) 12px var(--bar-bot);height:100%}
 .s-post{--ar:4/5;--r:.8}
 .s-story{--ar:9/16;--r:.5625}
@@ -229,6 +234,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 <div class="gal" id="gal" hidden role="dialog" aria-modal="true" aria-label="Galería de promos">
   <div class="g-top">
     <span class="g-count" id="g-count" aria-live="polite">1 / 12</span>
+    <span class="g-hint" id="g-hint" aria-hidden="true"><svg class="ico"><use href="#i-prev"/></svg>Desliza<svg class="ico"><use href="#i-next"/></svg></span>
     <button class="g-btn" id="g-close" type="button" aria-label="Cerrar galería"><svg class="ico"><use href="#i-x"/></svg></button>
   </div>
   <div class="g-track" id="g-track" tabindex="0"></div>
@@ -324,9 +330,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
     $('#g-next').style.visibility=i===N-1?'hidden':'';
   }
   function setCur(i){
+    if(i!==cur)hideHint();
     cur=i;ui(i);hydrate(i);hydrate(i-1);hydrate(i+1);
     slides.forEach(function(o,j){if(o.isVid&&o.done){if(j===i&&!reduce)playSlide(o,true);else if(o.vid)o.vid.pause()}});
   }
+  var hint=$('#g-hint'),hintDone=false,hintT;
+  function showHint(){if(hintDone)return;hintDone=true;hint.classList.add('show');hintT=setTimeout(hideHint,3000)}
+  function hideHint(){clearTimeout(hintT);hint.classList.remove('show')}
   function width(){return track.clientWidth||window.innerWidth}
   function go(i){
     i=Math.max(0,Math.min(N-1,i));
@@ -337,16 +347,48 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   function sync(){var i=Math.round(track.scrollLeft/width());if(i!==cur&&i>=0&&i<N)setCur(i)}
   track.addEventListener('scroll',function(){if(lock||raf)return;raf=requestAnimationFrame(function(){raf=0;sync()})},{passive:true});
 
+  /* Deslizar: dedo (nativo + respaldo) y arrastrar con mouse. */
+  var tx=0,ty=0,tOn=false,tScrolled=false,md=null,suppress=false;
+  track.addEventListener('scroll',function(){tScrolled=true},{passive:true});
+  track.addEventListener('touchstart',function(e){tScrolled=false;if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;tOn=true}else tOn=false},{passive:true});
+  track.addEventListener('touchend',function(e){
+    if(!tOn)return;tOn=false;
+    var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty,c=cur;
+    if(Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    setTimeout(function(){if(!tScrolled&&cur===c)go(c+(dx<0?1:-1))},180);
+  },{passive:true});
+  track.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    md={x:e.clientX,l:track.scrollLeft,t:Date.now(),c:cur,id:e.pointerId,drag:false};
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!md||e.pointerId!==md.id)return;
+    var dx=e.clientX-md.x;
+    if(!md.drag){if(Math.abs(dx)<5)return;md.drag=true;track.classList.add('drag');try{track.setPointerCapture(md.id)}catch(_){}}
+    track.scrollLeft=md.l-dx;
+  });
+  function mouseEnd(e){
+    if(!md)return;var m=md;md=null;
+    if(!m.drag)return;
+    var dx=e.clientX-m.x,v=dx/Math.max(1,Date.now()-m.t);
+    var step=(Math.abs(dx)>width()*.12||Math.abs(v)>.5)?(dx<0?1:-1):0;
+    suppress=true;setTimeout(function(){suppress=false},0);
+    go(m.c+step);
+    setTimeout(function(){track.classList.remove('drag')},620);
+  }
+  window.addEventListener('pointerup',mouseEnd);window.addEventListener('pointercancel',mouseEnd);
+  track.addEventListener('click',function(e){if(suppress){e.stopPropagation();e.preventDefault()}},true);
+
   function open(i){
     lastFocus=document.activeElement;
     gal.hidden=false;document.documentElement.classList.add('lock');pauseGrid();
-    track.scrollLeft=i*width();setCur(i);
+    track.scrollLeft=i*width();setCur(i);showHint();
     if(location.hash!=='#galeria'){try{location.hash='galeria';pushed=true}catch(e){pushed=false}}
     track.focus({preventScroll:true});
   }
   function closeUI(){
     if(gal.hidden)return;
-    gal.hidden=true;document.documentElement.classList.remove('lock');
+    gal.hidden=true;hideHint();document.documentElement.classList.remove('lock');
     slides.forEach(function(o){if(o.vid)o.vid.pause()});
     resumeGrid();
     if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
