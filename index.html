@@ -116,13 +116,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 .g-hint{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 58px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(10,10,10,.78);border:1px solid var(--line);font-size:.78rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .4s}
 .g-hint.show{opacity:1}
 .g-right{display:flex;align-items:center;gap:8px}
-.g-dl,.dl-day{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.g-dl{height:46px;padding:0 18px;border:0;background:var(--yellow);color:var(--black);font-size:.86rem}
-.g-dl:hover{background:#fff}
-.dl-day{margin-top:16px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--white);font-size:.86rem}
-.dl-day:hover{border-color:var(--yellow);color:var(--yellow)}
-.g-dl[disabled],.dl-day[disabled]{opacity:.6;cursor:progress}
-.wait-dl .g-dl,.wait-dl .dl-day{display:none}
+.dl-all{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:26px}
+.dl-main{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--yellow);color:var(--black);font-size:1.02rem;font-weight:800;cursor:pointer;transition:background .2s}
+.dl-main:hover{background:#fff}
+.dl-main[disabled]{opacity:.65;cursor:progress}
+.dl-all small{font-size:.82rem;color:var(--dim);font-weight:500}
+.wait-dl .dl-all{display:none}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:#fff;color:var(--black);font-size:.86rem;font-weight:700;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .g-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:var(--bar-top) 12px var(--bar-bot);height:100%}
 .s-post{--ar:4/5;--r:.8}
@@ -167,8 +166,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <p class="kicker">Neón Barber · Promos de la semana</p>
     <h1>Promos listas para <em>publicar</em></h1>
-    <p class="lead">Una promo para cada día. Toca cualquier pieza para verla en grande, desliza para pasar a la siguiente y descarga la que necesites.</p>
+    <p class="lead">Una promo para cada día. Toca cualquier pieza para verla en grande y desliza para pasar a la siguiente.</p>
     <div class="chips"><span class="chip"><b>4</b> promos</span><span class="chip"><b>12</b> piezas</span><span class="chip">Post · Historia · Animada</span></div>
+    <div class="dl-all"><button class="dl-main" id="dl-all" type="button"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar todo</span></button><small>12 piezas en un ZIP · 57 MB, ordenadas por día</small></div>
     <p class="slogan">Feo pero mal cortado jamás.</p>
   </div>
 </section>
@@ -185,8 +185,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 <main>
 <section class="day" id="martes">
   <div class="wrap">
-    <div class="dh"><h2>Martes</h2><p class="pn"><b>Corte + Barba</b><span class="price">$390</span></p>
-    <button class="dl-day" type="button" data-day="Martes"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
+    <div class="dh"><h2>Martes</h2><p class="pn"><b>Corte + Barba</b><span class="price">$390</span></p></div>
     <div class="grid">
       <button class="tile t-post" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Post" data-ratio="4:5" data-dl="dl/corte-barba-post.png" data-name="Neon-Barber-Martes-Post.png" data-full="img/corte-barba-post.webp" aria-label="Abrir el post de Corte + Barba del martes">
         <img src="img/corte-barba-post-t.webp" width="640" height="800" alt="Post de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Post</span>
@@ -203,8 +202,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="miercoles">
   <div class="wrap">
-    <div class="dh"><h2>Miércoles</h2><p class="pn"><b>Maní y Pedí</b><span class="price">$850</span></p>
-    <button class="dl-day" type="button" data-day="Miércoles"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
+    <div class="dh"><h2>Miércoles</h2><p class="pn"><b>Maní y Pedí</b><span class="price">$850</span></p></div>
     <div class="grid">
       <button class="tile t-post" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Post" data-ratio="4:5" data-dl="dl/mani-pedi-post.png" data-name="Neon-Barber-Miercoles-Post.png" data-full="img/mani-pedi-post.webp" aria-label="Abrir el post de Maní y Pedí del miércoles">
         <img src="img/mani-pedi-post-t.webp" width="640" height="800" alt="Post de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
@@ -221,8 +219,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="jueves">
   <div class="wrap">
-    <div class="dh"><h2>Jueves</h2><p class="pn"><b>Masajes</b><span class="price">Relajante $600</span><span class="price">Descontracturante $800</span></p>
-    <button class="dl-day" type="button" data-day="Jueves"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
+    <div class="dh"><h2>Jueves</h2><p class="pn"><b>Masajes</b><span class="price">Relajante $600</span><span class="price">Descontracturante $800</span></p></div>
     <div class="grid">
       <button class="tile t-post" type="button" data-day="Jueves" data-promo="Masajes" data-label="Post" data-ratio="4:5" data-dl="dl/masajes-post.png" data-name="Neon-Barber-Jueves-Post.png" data-full="img/masajes-post.webp" aria-label="Abrir el post de Masajes del jueves">
         <img src="img/masajes-post-t.webp" width="640" height="800" alt="Post de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
@@ -239,8 +236,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="viernes">
   <div class="wrap">
-    <div class="dh"><h2>Viernes</h2><p class="pn"><b>Padre e Hijo</b><span class="price">Corte para los dos $399</span></p>
-    <button class="dl-day" type="button" data-day="Viernes"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
+    <div class="dh"><h2>Viernes</h2><p class="pn"><b>Padre e Hijo</b><span class="price">Corte para los dos $399</span></p></div>
     <div class="grid">
       <button class="tile t-post" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Post" data-ratio="4:5" data-dl="dl/padre-hijo-post.png" data-name="Neon-Barber-Viernes-Post.png" data-full="img/padre-hijo-post.webp" aria-label="Abrir el post de Padre e Hijo del viernes">
         <img src="img/padre-hijo-post-t.webp" width="640" height="800" alt="Post de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
@@ -266,7 +262,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="g-top">
     <span class="g-count" id="g-count" aria-live="polite">1 / 12</span>
     <span class="g-hint" id="g-hint" aria-hidden="true"><svg class="ico"><use href="#i-prev"/></svg>Desliza<svg class="ico"><use href="#i-next"/></svg></span>
-    <div class="g-right"><button class="g-dl" id="g-dl" type="button"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar</span></button><button class="g-btn" id="g-close" type="button" aria-label="Cerrar galería"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="g-right"><button class="g-btn" id="g-close" type="button" aria-label="Cerrar galería"><svg class="ico"><use href="#i-x"/></svg></button></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="g-track" id="g-track" tabindex="0"></div>
@@ -296,49 +292,45 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   var toastEl=$('#toast');
   function say(msg,ms){clearTimeout(toastT);toastEl.textContent=msg;toastEl.hidden=false;toastT=setTimeout(function(){toastEl.hidden=true},ms||2600)}
   function linkSave(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000)}
-  function getBlob(url){return fetch(url).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.blob()})}
-  var crcT=null;
+  var ZIP_URL='dl/Neon-Barber-Promos.zip', ZIP_NAME='Neon-Barber-Promos.zip', crcT=null;
   function crc32(u){if(!crcT){crcT=[];for(var n=0,c;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<u.length;i++)c2=crcT[(c2^u[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
+  /* ZIP sin comprimir (png y mp4 ya vienen comprimidos), armado pieza por pieza para no llenar la memoria. */
   function makeZip(files){
-    var enc=new TextEncoder(),parts=[],cen=[],off=0;
+    var enc=new TextEncoder(),parts=[],cen=[],off=0,cl=0;
     files.forEach(function(f){
-      var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
-      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
-      h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
-      parts.push(h.buffer,nm,f.data);
+      var nm=enc.encode(f.name),h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+      h.setUint32(14,f.crc,true);h.setUint32(18,f.size,true);h.setUint32(22,f.size,true);h.setUint16(26,nm.length,true);
+      parts.push(h.buffer,nm,f.blob);
       var c=new DataView(new ArrayBuffer(46));
-      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);
-      c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
-      cen.push(c.buffer,nm);off+=30+nm.length+sz;
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+      c.setUint32(16,f.crc,true);c.setUint32(20,f.size,true);c.setUint32(24,f.size,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      cen.push(c.buffer,nm);cl+=46+nm.length;off+=30+nm.length+f.size;
     });
-    var cl=0;cen.forEach(function(b){cl+=b.byteLength||b.length});
     var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
     return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'});
   }
-  function saveInArtifact(name,blob){
-    return saver.save({filename:name,data:blob}).then(function(){return true},function(err){if(err&&err.code==='declined')return false;throw err});
-  }
-  function withBusy(btn,label,fn){
-    if(busy)return;busy=true;btn.disabled=true;var sp=$('span',btn),old=sp.textContent;sp.textContent=label;
-    Promise.resolve().then(fn).catch(function(){say('No se pudo descargar. Intenta de nuevo.',3200)}).then(function(){busy=false;btn.disabled=false;sp.textContent=old});
-  }
-  function downloadOne(i,btn){
-    var d=tiles[i].dataset;
-    if(!inArt){linkSave(d.dl,d.name);say('Descargando '+d.label.toLowerCase()+' de '+d.day);return}
-    if(!saver)return;
-    withBusy(btn,'Preparando…',function(){return getBlob(d.dl).then(function(b){return saveInArtifact(d.name,b)})});
-  }
-  function downloadDay(day,btn){
-    var list=tiles.filter(function(t){return t.dataset.day===day});
-    if(!inArt){list.forEach(function(t,k){setTimeout(function(){linkSave(t.dataset.dl,t.dataset.name)},k*600)});say('Descargando las 3 piezas del '+day.toLowerCase());return}
-    if(!saver)return;
-    var nm='Neon-Barber-'+list[0].dataset.name.split('-')[2]+'.zip';
-    withBusy(btn,'Preparando…',function(){
-      return Promise.all(list.map(function(t){return getBlob(t.dataset.dl).then(function(b){return b.arrayBuffer()}).then(function(buf){return{name:t.dataset.name,data:new Uint8Array(buf)}})}))
-        .then(function(fs){return saveInArtifact(nm,makeZip(fs))});
+  function getPiece(t){
+    return fetch(t.dataset.dl).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.blob()}).then(function(bl){
+      return bl.arrayBuffer().then(function(buf){return{blob:bl,size:bl.size,crc:crc32(new Uint8Array(buf))}});
     });
   }
-  $$('.dl-day').forEach(function(b){b.addEventListener('click',function(){downloadDay(b.dataset.day,b)})});
+  function downloadAll(btn){
+    if(busy)return;
+    if(!inArt){linkSave(ZIP_URL,ZIP_NAME);say('Descargando todo. Revisa tus descargas.',3400);return}
+    if(!saver)return;
+    busy=true;btn.disabled=true;var sp=$('span',btn),old=sp.textContent,days=[],done=[];
+    tiles.forEach(function(t){if(days.indexOf(t.dataset.day)<0)days.push(t.dataset.day)});
+    var chain=Promise.resolve();
+    tiles.forEach(function(t,i){
+      chain=chain.then(function(){sp.textContent='Preparando '+(i+1)+' de '+tiles.length;return getPiece(t)}).then(function(f){
+        f.name=(days.indexOf(t.dataset.day)+1)+'-'+t.dataset.name.split('-')[2]+'/'+t.dataset.name;done.push(f)});
+    });
+    chain.then(function(){sp.textContent='Guardando…';return saver.save({filename:ZIP_NAME,data:makeZip(done)})})
+      .catch(function(err){if(!(err&&err.code==='declined'))say('No se pudo descargar. Intenta de nuevo.',3200)})
+      .then(function(){busy=false;btn.disabled=false;sp.textContent=old});
+  }
+  $('#dl-all').addEventListener('click',function(){downloadAll(this)});
 
   /* Días: marca el que se está viendo. */
   var dl=$$('#days a');
@@ -482,7 +474,6 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
   tiles.forEach(function(t,i){t.addEventListener('click',function(){open(i)})});
   $('#g-close').addEventListener('click',close);
-  $('#g-dl').addEventListener('click',function(){downloadOne(cur,this)});
   $('#g-prev').addEventListener('click',function(){go(cur-1)});
   $('#g-next').addEventListener('click',function(){go(cur+1)});
   document.addEventListener('keydown',function(e){
