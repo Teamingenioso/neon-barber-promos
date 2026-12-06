@@ -33,18 +33,16 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 html.lock{overflow:hidden}
-body{margin:0;background:var(--black);color:var(--white);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}
 h1,h2{text-wrap:balance}
 [hidden]{display:none!important}
 img,video,svg{display:block}
-img,video{-webkit-user-drag:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .ico{width:20px;height:20px;flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print{body{display:none!important}}
 
 /* logo y portada */
 .top{padding:max(18px,env(safe-area-inset-top)) 0 0}
@@ -114,9 +112,17 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 .g-track::-webkit-scrollbar{display:none}
 .g-track{cursor:grab}
 .g-track.drag{scroll-snap-type:none;cursor:grabbing}
-.g-hint{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.78rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .4s}
+.g-hint{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 58px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(10,10,10,.78);border:1px solid var(--line);font-size:.78rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .4s}
 .g-hint.show{opacity:1}
-.g-top>.g-hint{pointer-events:none}
+.g-right{display:flex;align-items:center;gap:8px}
+.g-dl,.dl-day{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.g-dl{height:46px;padding:0 18px;border:0;background:var(--yellow);color:var(--black);font-size:.86rem}
+.g-dl:hover{background:#fff}
+.dl-day{margin-top:16px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--white);font-size:.86rem}
+.dl-day:hover{border-color:var(--yellow);color:var(--yellow)}
+.g-dl[disabled],.dl-day[disabled]{opacity:.6;cursor:progress}
+.wait-dl .g-dl,.wait-dl .dl-day{display:none}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:#fff;color:var(--black);font-size:.86rem;font-weight:700;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .g-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:var(--bar-top) 12px var(--bar-bot);height:100%}
 .s-post{--ar:4/5;--r:.8}
 .s-story{--ar:9/16;--r:.5625}
@@ -149,6 +155,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <symbol id="logo" viewBox="0 0 183.53 36.97"><path d="M57.11,9.31l-2.35,16.74c-1.05,7.48-5.57,10.92-12.82,10.92-3.81,0-7.38-.93-9.48-2.76l2.91-4.18c1.52,1.38,4.2,2.28,6.78,2.28,4.11,0,6.17-1.87,6.67-5.49l.12-.86c-1.77,1.68-4.09,2.5-6.7,2.5-5.57,0-9.51-3.85-8.69-9.72.82-5.87,5.85-9.72,11.42-9.72,2.8,0,4.99.93,6.25,2.88l.36-2.58h5.53ZM50.03,18.73c.42-2.95-1.51-4.93-4.58-4.93s-5.58,1.98-6,4.93c-.42,2.95,1.55,4.93,4.61,4.93s5.55-1.98,5.96-4.93"/><path d="M79.09,21.11h-15.21c.21,2.5,2.12,4.03,5.19,4.03,2.13,0,3.75-.63,5.32-1.94l2.63,3.36c-2.17,2.13-5.13,3.25-8.75,3.25-6.95,0-10.86-4.37-10.02-10.35.85-6.02,6.05-10.36,12.18-10.36s9.9,3.97,8.99,10.43c-.06.44-.23,1.08-.33,1.57M64.29,17.71h9.9c-.05-2.54-1.73-4.19-4.34-4.19s-4.78,1.61-5.56,4.19"/><path d="M94.62,9.11c-2.73,0-5.21.93-7.03,2.65l.33-2.35h-5.57l-2.83,20.11h5.83l1.4-9.94c.52-3.7,2.78-5.42,5.58-5.42,2.58,0,3.86,1.49,3.4,4.75l-1.49,10.61h3.67s.08,0,.13,0c1.14-.05,2.08-.88,2.3-1.97.02-.09.03-.18.04-.27l1.3-9.27c.86-6.13-2.34-8.9-7.08-8.9"/><path d="M24.19,9.11c-2.73,0-5.21.93-7.03,2.65l.33-2.35h-5.57l-2.83,20.11h5.83l1.4-9.94c.52-3.7,2.78-5.42,5.58-5.42,2.58,0,3.86,1.49,3.4,4.75l-1.49,10.61h3.67s.08,0,.13,0c1.14-.05,2.08-.88,2.3-1.97.02-.09.03-.18.04-.27l1.3-9.27c.86-6.13-2.34-8.9-7.08-8.9"/><path d="M111.98,19.46c.85-6.05,6.13-10.36,12.51-10.36s10.42,4.3,9.57,10.36c-.85,6.06-6.09,10.35-12.48,10.35s-10.46-4.3-9.6-10.35M128.16,19.46c.49-3.48-1.42-5.57-4.34-5.57s-5.45,2.09-5.94,5.57c-.49,3.48,1.46,5.57,4.38,5.57s5.41-2.09,5.9-5.57"/><path d="M133.71,27.64l2.53-4.19c1.63,1.16,4.25,1.94,6.71,1.94,2.69,0,3.8-.71,3.96-1.83.46-3.29-12.16.08-11.03-7.96.54-3.81,4.35-6.51,10.22-6.51,2.76,0,5.74.64,7.49,1.76l-2.53,4.15c-1.82-1.12-3.75-1.49-5.58-1.49-2.61,0-3.85.83-4,1.87-.48,3.44,12.13.12,11.02,8.04-.53,3.74-4.38,6.39-10.39,6.39-3.4,0-6.71-.93-8.4-2.17"/><path d="M154.39,19.46c.85-6.05,6.13-10.36,12.51-10.36s10.42,4.3,9.57,10.36c-.85,6.06-6.09,10.35-12.48,10.35s-10.46-4.3-9.6-10.35M170.57,19.46c.49-3.48-1.42-5.57-4.34-5.57s-5.45,2.09-5.94,5.57c-.49,3.48,1.46,5.57,4.38,5.57s5.41-2.09,5.9-5.57"/><path d="M2.53,29.42h0c-1.61,0-2.73-1.3-2.51-2.91l2.01-14.28c.23-1.61,1.72-2.92,3.32-2.92h2.91l-2.42,17.2c-.23,1.61-1.72,2.91-3.32,2.91"/><path d="M9.47,3.25c0,1.8-1.46,3.25-3.25,3.25s-3.25-1.46-3.25-3.25S4.42,0,6.22,0s3.25,1.46,3.25,3.25"/><path d="M105.89,29.42h0c-1.61,0-2.73-1.3-2.51-2.91l2.01-14.28c.23-1.61,1.71-2.91,3.32-2.91h2.92l-2.42,17.2c-.23,1.61-1.72,2.91-3.32,2.91"/><path d="M112.83,3.25c0,1.8-1.46,3.25-3.25,3.25s-3.25-1.46-3.25-3.25S107.78,0,109.58,0s3.25,1.46,3.25,3.25"/><path d="M178.94,7.33c-.17-.09-.43-.17-.78-.26-.35-.08-.57-.16-.66-.24-.07-.06-.11-.13-.11-.22,0-.09.04-.17.11-.22.12-.09.28-.13.49-.13s.36.04.46.12c.1.08.17.21.2.4l.72-.03c-.01-.33-.13-.59-.36-.79-.23-.2-.56-.3-1.01-.3-.28,0-.51.04-.71.12-.19.08-.34.2-.45.36-.1.16-.15.33-.15.51,0,.28.11.52.33.72.16.14.43.26.81.35.3.07.49.13.58.16.12.04.21.1.26.16.05.06.07.13.07.22,0,.13-.06.25-.18.35-.12.1-.29.15-.53.15-.22,0-.39-.06-.52-.16-.13-.11-.21-.28-.26-.52l-.7.07c.05.4.19.7.43.91.24.21.59.31,1.04.31.31,0,.57-.04.78-.13.21-.09.37-.22.48-.4.11-.18.17-.37.17-.58,0-.23-.05-.42-.14-.57-.1-.15-.23-.28-.39-.37"/><polygon points="182.44 5.73 181.8 8.17 181.15 5.73 180.07 5.73 180.07 9.31 180.74 9.31 180.74 6.49 181.45 9.31 182.15 9.31 182.86 6.49 182.86 9.31 183.53 9.31 183.53 5.73 182.44 5.73"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4.5v10m0 0-4.2-4.2M12 14.5l4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
 </svg>
@@ -159,7 +166,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <p class="kicker">Neón Barber · Promos de la semana</p>
     <h1>Promos listas para <em>publicar</em></h1>
-    <p class="lead">Una promo para cada día. Toca cualquier pieza para verla en grande y desliza para pasar a la siguiente.</p>
+    <p class="lead">Una promo para cada día. Toca cualquier pieza para verla en grande, desliza para pasar a la siguiente y descarga la que necesites.</p>
     <div class="chips"><span class="chip"><b>4</b> promos</span><span class="chip"><b>12</b> piezas</span><span class="chip">Post · Historia · Animada</span></div>
     <p class="slogan">Feo pero mal cortado jamás.</p>
   </div>
@@ -177,15 +184,16 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 <main>
 <section class="day" id="martes">
   <div class="wrap">
-    <div class="dh"><h2>Martes</h2><p class="pn"><b>Corte + Barba</b><span class="price">$390</span></p></div>
+    <div class="dh"><h2>Martes</h2><p class="pn"><b>Corte + Barba</b><span class="price">$390</span></p>
+    <button class="dl-day" type="button" data-day="Martes"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Post" data-ratio="4:5" data-full="img/corte-barba-post.webp" aria-label="Abrir el post de Corte + Barba del martes">
+      <button class="tile t-post" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Post" data-ratio="4:5" data-dl="dl/corte-barba-post.png" data-name="Neon-Barber-Martes-Post.png" data-full="img/corte-barba-post.webp" aria-label="Abrir el post de Corte + Barba del martes">
         <img src="img/corte-barba-post-t.webp" width="640" height="800" alt="Post de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia" data-ratio="9:16" data-full="img/corte-barba-story.webp" aria-label="Abrir la historia de Corte + Barba del martes">
+      <button class="tile t-story" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia" data-ratio="9:16" data-dl="dl/corte-barba-story.png" data-name="Neon-Barber-Martes-Historia.png" data-full="img/corte-barba-story.webp" aria-label="Abrir la historia de Corte + Barba del martes">
         <img src="img/corte-barba-story-t.webp" width="450" height="800" alt="Historia de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia animada" data-ratio="9:16" data-full="img/corte-barba-anim.webp" data-video="vid/corte-barba.mp4" aria-label="Abrir la historia animada de Corte + Barba del martes">
+      <button class="tile t-story vid" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia animada" data-ratio="9:16" data-dl="dl/corte-barba-anim.mp4" data-name="Neon-Barber-Martes-Historia-animada.mp4" data-full="img/corte-barba-anim.webp" data-video="vid/corte-barba.mp4" aria-label="Abrir la historia animada de Corte + Barba del martes">
         <img src="img/corte-barba-anim-t.webp" width="450" height="800" alt="Historia animada de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
@@ -194,15 +202,16 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="miercoles">
   <div class="wrap">
-    <div class="dh"><h2>Miércoles</h2><p class="pn"><b>Maní y Pedí</b><span class="price">$850</span></p></div>
+    <div class="dh"><h2>Miércoles</h2><p class="pn"><b>Maní y Pedí</b><span class="price">$850</span></p>
+    <button class="dl-day" type="button" data-day="Miércoles"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Post" data-ratio="4:5" data-full="img/mani-pedi-post.webp" aria-label="Abrir el post de Maní y Pedí del miércoles">
+      <button class="tile t-post" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Post" data-ratio="4:5" data-dl="dl/mani-pedi-post.png" data-name="Neon-Barber-Miercoles-Post.png" data-full="img/mani-pedi-post.webp" aria-label="Abrir el post de Maní y Pedí del miércoles">
         <img src="img/mani-pedi-post-t.webp" width="640" height="800" alt="Post de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia" data-ratio="9:16" data-full="img/mani-pedi-story.webp" aria-label="Abrir la historia de Maní y Pedí del miércoles">
+      <button class="tile t-story" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia" data-ratio="9:16" data-dl="dl/mani-pedi-story.png" data-name="Neon-Barber-Miercoles-Historia.png" data-full="img/mani-pedi-story.webp" aria-label="Abrir la historia de Maní y Pedí del miércoles">
         <img src="img/mani-pedi-story-t.webp" width="450" height="800" alt="Historia de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia animada" data-ratio="9:16" data-full="img/mani-pedi-anim.webp" data-video="vid/mani-pedi.mp4" aria-label="Abrir la historia animada de Maní y Pedí del miércoles">
+      <button class="tile t-story vid" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia animada" data-ratio="9:16" data-dl="dl/mani-pedi-anim.mp4" data-name="Neon-Barber-Miercoles-Historia-animada.mp4" data-full="img/mani-pedi-anim.webp" data-video="vid/mani-pedi.mp4" aria-label="Abrir la historia animada de Maní y Pedí del miércoles">
         <img src="img/mani-pedi-anim-t.webp" width="450" height="800" alt="Historia animada de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
@@ -211,15 +220,16 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="jueves">
   <div class="wrap">
-    <div class="dh"><h2>Jueves</h2><p class="pn"><b>Masajes</b><span class="price">Relajante $600</span><span class="price">Descontracturante $800</span></p></div>
+    <div class="dh"><h2>Jueves</h2><p class="pn"><b>Masajes</b><span class="price">Relajante $600</span><span class="price">Descontracturante $800</span></p>
+    <button class="dl-day" type="button" data-day="Jueves"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Jueves" data-promo="Masajes" data-label="Post" data-ratio="4:5" data-full="img/masajes-post.webp" aria-label="Abrir el post de Masajes del jueves">
+      <button class="tile t-post" type="button" data-day="Jueves" data-promo="Masajes" data-label="Post" data-ratio="4:5" data-dl="dl/masajes-post.png" data-name="Neon-Barber-Jueves-Post.png" data-full="img/masajes-post.webp" aria-label="Abrir el post de Masajes del jueves">
         <img src="img/masajes-post-t.webp" width="640" height="800" alt="Post de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia" data-ratio="9:16" data-full="img/masajes-story.webp" aria-label="Abrir la historia de Masajes del jueves">
+      <button class="tile t-story" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia" data-ratio="9:16" data-dl="dl/masajes-story.png" data-name="Neon-Barber-Jueves-Historia.png" data-full="img/masajes-story.webp" aria-label="Abrir la historia de Masajes del jueves">
         <img src="img/masajes-story-t.webp" width="450" height="800" alt="Historia de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia animada" data-ratio="9:16" data-full="img/masajes-anim.webp" data-video="vid/masajes.mp4" aria-label="Abrir la historia animada de Masajes del jueves">
+      <button class="tile t-story vid" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia animada" data-ratio="9:16" data-dl="dl/masajes-anim.mp4" data-name="Neon-Barber-Jueves-Historia-animada.mp4" data-full="img/masajes-anim.webp" data-video="vid/masajes.mp4" aria-label="Abrir la historia animada de Masajes del jueves">
         <img src="img/masajes-anim-t.webp" width="450" height="800" alt="Historia animada de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
@@ -228,15 +238,16 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
 <section class="day" id="viernes">
   <div class="wrap">
-    <div class="dh"><h2>Viernes</h2><p class="pn"><b>Padre e Hijo</b><span class="price">Corte para los dos $399</span></p></div>
+    <div class="dh"><h2>Viernes</h2><p class="pn"><b>Padre e Hijo</b><span class="price">Corte para los dos $399</span></p>
+    <button class="dl-day" type="button" data-day="Viernes"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar las 3 piezas</span></button></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Post" data-ratio="4:5" data-full="img/padre-hijo-post.webp" aria-label="Abrir el post de Padre e Hijo del viernes">
+      <button class="tile t-post" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Post" data-ratio="4:5" data-dl="dl/padre-hijo-post.png" data-name="Neon-Barber-Viernes-Post.png" data-full="img/padre-hijo-post.webp" aria-label="Abrir el post de Padre e Hijo del viernes">
         <img src="img/padre-hijo-post-t.webp" width="640" height="800" alt="Post de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia" data-ratio="9:16" data-full="img/padre-hijo-story.webp" aria-label="Abrir la historia de Padre e Hijo del viernes">
+      <button class="tile t-story" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia" data-ratio="9:16" data-dl="dl/padre-hijo-story.png" data-name="Neon-Barber-Viernes-Historia.png" data-full="img/padre-hijo-story.webp" aria-label="Abrir la historia de Padre e Hijo del viernes">
         <img src="img/padre-hijo-story-t.webp" width="450" height="800" alt="Historia de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia animada" data-ratio="9:16" data-full="img/padre-hijo-anim.webp" data-video="vid/padre-hijo.mp4" aria-label="Abrir la historia animada de Padre e Hijo del viernes">
+      <button class="tile t-story vid" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia animada" data-ratio="9:16" data-dl="dl/padre-hijo-anim.mp4" data-name="Neon-Barber-Viernes-Historia-animada.mp4" data-full="img/padre-hijo-anim.webp" data-video="vid/padre-hijo.mp4" aria-label="Abrir la historia animada de Padre e Hijo del viernes">
         <img src="img/padre-hijo-anim-t.webp" width="450" height="800" alt="Historia animada de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
@@ -254,8 +265,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="g-top">
     <span class="g-count" id="g-count" aria-live="polite">1 / 12</span>
     <span class="g-hint" id="g-hint" aria-hidden="true"><svg class="ico"><use href="#i-prev"/></svg>Desliza<svg class="ico"><use href="#i-next"/></svg></span>
-    <button class="g-btn" id="g-close" type="button" aria-label="Cerrar galería"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="g-right"><button class="g-dl" id="g-dl" type="button"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar</span></button><button class="g-btn" id="g-close" type="button" aria-label="Cerrar galería"><svg class="ico"><use href="#i-x"/></svg></button></div>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="g-track" id="g-track" tabindex="0"></div>
   <button class="g-btn g-nav g-prev" id="g-prev" type="button" aria-label="Pieza anterior"><svg class="ico"><use href="#i-prev"/></svg></button>
   <button class="g-btn g-nav g-next" id="g-next" type="button" aria-label="Pieza siguiente"><svg class="ico"><use href="#i-next"/></svg></button>
@@ -274,9 +286,58 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   var auto=!reduce&&!saver;
   var ioOK='IntersectionObserver' in window;
 
-  /* Evita el guardado con clic derecho, arrastrar y Ctrl+S. */
-  ['contextmenu','dragstart'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('.tile,.gal,img,video'))e.preventDefault()})});
-  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key&&e.key.toLowerCase()==='s')e.preventDefault()});
+  /* Descargas: archivos originales de /dl. En la página normal es un enlace directo; dentro del artefacto se usa su permiso de descargas. */
+  var inArt=!!(window.claude&&typeof window.claude.use==='function'), saver=null, toastT, busy=false;
+  if(inArt){
+    document.documentElement.classList.add('wait-dl');
+    try{window.claude.use('downloads').then(function(d){if(d){saver=d;document.documentElement.classList.remove('wait-dl')}}).catch(function(){})}catch(e){}
+  }
+  var toastEl=$('#toast');
+  function say(msg,ms){clearTimeout(toastT);toastEl.textContent=msg;toastEl.hidden=false;toastT=setTimeout(function(){toastEl.hidden=true},ms||2600)}
+  function linkSave(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000)}
+  function getBlob(url){return fetch(url).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.blob()})}
+  var crcT=null;
+  function crc32(u){if(!crcT){crcT=[];for(var n=0,c;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<u.length;i++)c2=crcT[(c2^u[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
+  function makeZip(files){
+    var enc=new TextEncoder(),parts=[],cen=[],off=0;
+    files.forEach(function(f){
+      var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+      h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+      parts.push(h.buffer,nm,f.data);
+      var c=new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);
+      c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      cen.push(c.buffer,nm);off+=30+nm.length+sz;
+    });
+    var cl=0;cen.forEach(function(b){cl+=b.byteLength||b.length});
+    var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+    return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'});
+  }
+  function saveInArtifact(name,blob){
+    return saver.save({filename:name,data:blob}).then(function(){return true},function(err){if(err&&err.code==='declined')return false;throw err});
+  }
+  function withBusy(btn,label,fn){
+    if(busy)return;busy=true;btn.disabled=true;var sp=$('span',btn),old=sp.textContent;sp.textContent=label;
+    Promise.resolve().then(fn).catch(function(){say('No se pudo descargar. Intenta de nuevo.',3200)}).then(function(){busy=false;btn.disabled=false;sp.textContent=old});
+  }
+  function downloadOne(i,btn){
+    var d=tiles[i].dataset;
+    if(!inArt){linkSave(d.dl,d.name);say('Descargando '+d.label.toLowerCase()+' de '+d.day);return}
+    if(!saver)return;
+    withBusy(btn,'Preparando…',function(){return getBlob(d.dl).then(function(b){return saveInArtifact(d.name,b)})});
+  }
+  function downloadDay(day,btn){
+    var list=tiles.filter(function(t){return t.dataset.day===day});
+    if(!inArt){list.forEach(function(t,k){setTimeout(function(){linkSave(t.dataset.dl,t.dataset.name)},k*600)});say('Descargando las 3 piezas del '+day.toLowerCase());return}
+    if(!saver)return;
+    var nm='Neon-Barber-'+list[0].dataset.name.split('-')[2]+'.zip';
+    withBusy(btn,'Preparando…',function(){
+      return Promise.all(list.map(function(t){return getBlob(t.dataset.dl).then(function(b){return b.arrayBuffer()}).then(function(buf){return{name:t.dataset.name,data:new Uint8Array(buf)}})}))
+        .then(function(fs){return saveInArtifact(nm,makeZip(fs))});
+    });
+  }
+  $$('.dl-day').forEach(function(b){b.addEventListener('click',function(){downloadDay(b.dataset.day,b)})});
 
   /* Días: marca el que se está viendo. */
   var dl=$$('#days a');
@@ -420,6 +481,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
 
   tiles.forEach(function(t,i){t.addEventListener('click',function(){open(i)})});
   $('#g-close').addEventListener('click',close);
+  $('#g-dl').addEventListener('click',function(){downloadOne(cur,this)});
   $('#g-prev').addEventListener('click',function(){go(cur-1)});
   $('#g-next').addEventListener('click',function(){go(cur+1)});
   document.addEventListener('keydown',function(e){
