@@ -83,7 +83,7 @@ h2{font-size:clamp(3.2rem,15vw,6.4rem);font-weight:900;letter-spacing:-.05em;lin
 .tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .tile video{opacity:0;transition:opacity .35s}
 .tile.on video{opacity:1}
-.tag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:7px 12px;border-radius:999px;background:rgba(10,10,10,.78);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.tag{position:absolute;left:10px;bottom:12.5%;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:7px 12px;border-radius:999px;background:rgba(10,10,10,.78);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
 .tag svg{width:11px;height:11px;color:var(--yellow)}
 .bigplay{display:none;position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(10,10,10,.78);border:1px solid var(--line);place-items:center;pointer-events:none}
 .bigplay svg{width:24px;height:24px;color:var(--white);margin-left:3px}
@@ -168,7 +168,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
     <h1>Promos listas para <em>publicar</em></h1>
     <p class="lead">Una promo para cada día. Toca cualquier pieza para verla en grande y desliza para pasar a la siguiente.</p>
     <div class="chips"><span class="chip"><b>4</b> promos</span><span class="chip"><b>12</b> piezas</span><span class="chip">Post · Historia · Animada</span></div>
-    <div class="dl-all"><button class="dl-main" id="dl-all" type="button"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar todo</span></button><small>12 piezas en un ZIP · 57 MB, ordenadas por día</small></div>
+    <div class="dl-all"><button class="dl-main" id="dl-all" type="button"><svg class="ico"><use href="#i-dl"/></svg><span>Descargar todo</span></button><small>12 piezas en un ZIP · 41 MB, ordenadas por día</small></div>
     <p class="slogan">Feo pero mal cortado jamás.</p>
   </div>
 </section>
@@ -187,14 +187,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <div class="dh"><h2>Martes</h2><p class="pn"><b>Corte + Barba</b><span class="price">$390</span></p></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Post" data-ratio="4:5" data-dl="dl/corte-barba-post.png" data-name="Neon-Barber-Martes-Post.png" data-full="img/corte-barba-post.webp" aria-label="Abrir el post de Corte + Barba del martes">
-        <img src="img/corte-barba-post-t.webp" width="640" height="800" alt="Post de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Post</span>
+      <button class="tile t-post" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Post" data-ratio="4:5" data-dl="dl/corte-barba-post-v3.png" data-name="Neon-Barber-Martes-Post.png" data-full="img/corte-barba-post-v3.webp" aria-label="Abrir el post de Corte + Barba del martes">
+        <img src="img/corte-barba-post-t-v3.webp" width="640" height="800" alt="Post de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia" data-ratio="9:16" data-dl="dl/corte-barba-story.png" data-name="Neon-Barber-Martes-Historia.png" data-full="img/corte-barba-story.webp" aria-label="Abrir la historia de Corte + Barba del martes">
-        <img src="img/corte-barba-story-t.webp" width="450" height="800" alt="Historia de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Historia</span>
+      <button class="tile t-story" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia" data-ratio="9:16" data-dl="dl/corte-barba-story-v3.png" data-name="Neon-Barber-Martes-Historia.png" data-full="img/corte-barba-story-v3.webp" aria-label="Abrir la historia de Corte + Barba del martes">
+        <img src="img/corte-barba-story-t-v3.webp" width="450" height="800" alt="Historia de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia animada" data-ratio="9:16" data-dl="dl/corte-barba-anim.mp4" data-name="Neon-Barber-Martes-Historia-animada.mp4" data-full="img/corte-barba-anim.webp" data-video="vid/corte-barba.mp4" aria-label="Abrir la historia animada de Corte + Barba del martes">
-        <img src="img/corte-barba-anim-t.webp" width="450" height="800" alt="Historia animada de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
+      <button class="tile t-story vid" type="button" data-day="Martes" data-promo="Corte + Barba" data-label="Historia animada" data-ratio="9:16" data-dl="dl/corte-barba-anim-v3.mp4" data-name="Neon-Barber-Martes-Historia-animada.mp4" data-full="img/corte-barba-anim-v3.webp" data-video="vid/corte-barba-v3.mp4" aria-label="Abrir la historia animada de Corte + Barba del martes">
+        <img src="img/corte-barba-anim-t-v3.webp" width="450" height="800" alt="Historia animada de Corte + Barba, todos los martes en $390" draggable="false" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
   </div>
@@ -204,14 +204,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <div class="dh"><h2>Miércoles</h2><p class="pn"><b>Maní y Pedí</b><span class="price">$850</span></p></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Post" data-ratio="4:5" data-dl="dl/mani-pedi-post.png" data-name="Neon-Barber-Miercoles-Post.png" data-full="img/mani-pedi-post.webp" aria-label="Abrir el post de Maní y Pedí del miércoles">
-        <img src="img/mani-pedi-post-t.webp" width="640" height="800" alt="Post de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
+      <button class="tile t-post" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Post" data-ratio="4:5" data-dl="dl/mani-pedi-post-v3.png" data-name="Neon-Barber-Miercoles-Post.png" data-full="img/mani-pedi-post-v3.webp" aria-label="Abrir el post de Maní y Pedí del miércoles">
+        <img src="img/mani-pedi-post-t-v3.webp" width="640" height="800" alt="Post de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia" data-ratio="9:16" data-dl="dl/mani-pedi-story.png" data-name="Neon-Barber-Miercoles-Historia.png" data-full="img/mani-pedi-story.webp" aria-label="Abrir la historia de Maní y Pedí del miércoles">
-        <img src="img/mani-pedi-story-t.webp" width="450" height="800" alt="Historia de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
+      <button class="tile t-story" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia" data-ratio="9:16" data-dl="dl/mani-pedi-story-v3.png" data-name="Neon-Barber-Miercoles-Historia.png" data-full="img/mani-pedi-story-v3.webp" aria-label="Abrir la historia de Maní y Pedí del miércoles">
+        <img src="img/mani-pedi-story-t-v3.webp" width="450" height="800" alt="Historia de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia animada" data-ratio="9:16" data-dl="dl/mani-pedi-anim.mp4" data-name="Neon-Barber-Miercoles-Historia-animada.mp4" data-full="img/mani-pedi-anim.webp" data-video="vid/mani-pedi.mp4" aria-label="Abrir la historia animada de Maní y Pedí del miércoles">
-        <img src="img/mani-pedi-anim-t.webp" width="450" height="800" alt="Historia animada de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
+      <button class="tile t-story vid" type="button" data-day="Miércoles" data-promo="Maní y Pedí" data-label="Historia animada" data-ratio="9:16" data-dl="dl/mani-pedi-anim-v3.mp4" data-name="Neon-Barber-Miercoles-Historia-animada.mp4" data-full="img/mani-pedi-anim-v3.webp" data-video="vid/mani-pedi-v3.mp4" aria-label="Abrir la historia animada de Maní y Pedí del miércoles">
+        <img src="img/mani-pedi-anim-t-v3.webp" width="450" height="800" alt="Historia animada de Maní y Pedí, todos los miércoles en $850" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
   </div>
@@ -221,14 +221,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <div class="dh"><h2>Jueves</h2><p class="pn"><b>Masajes</b><span class="price">Relajante $600</span><span class="price">Descontracturante $800</span></p></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Jueves" data-promo="Masajes" data-label="Post" data-ratio="4:5" data-dl="dl/masajes-post.png" data-name="Neon-Barber-Jueves-Post.png" data-full="img/masajes-post.webp" aria-label="Abrir el post de Masajes del jueves">
-        <img src="img/masajes-post-t.webp" width="640" height="800" alt="Post de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
+      <button class="tile t-post" type="button" data-day="Jueves" data-promo="Masajes" data-label="Post" data-ratio="4:5" data-dl="dl/masajes-post-v3.png" data-name="Neon-Barber-Jueves-Post.png" data-full="img/masajes-post-v3.webp" aria-label="Abrir el post de Masajes del jueves">
+        <img src="img/masajes-post-t-v3.webp" width="640" height="800" alt="Post de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia" data-ratio="9:16" data-dl="dl/masajes-story.png" data-name="Neon-Barber-Jueves-Historia.png" data-full="img/masajes-story.webp" aria-label="Abrir la historia de Masajes del jueves">
-        <img src="img/masajes-story-t.webp" width="450" height="800" alt="Historia de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
+      <button class="tile t-story" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia" data-ratio="9:16" data-dl="dl/masajes-story-v3.png" data-name="Neon-Barber-Jueves-Historia.png" data-full="img/masajes-story-v3.webp" aria-label="Abrir la historia de Masajes del jueves">
+        <img src="img/masajes-story-t-v3.webp" width="450" height="800" alt="Historia de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia animada" data-ratio="9:16" data-dl="dl/masajes-anim.mp4" data-name="Neon-Barber-Jueves-Historia-animada.mp4" data-full="img/masajes-anim.webp" data-video="vid/masajes.mp4" aria-label="Abrir la historia animada de Masajes del jueves">
-        <img src="img/masajes-anim-t.webp" width="450" height="800" alt="Historia animada de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
+      <button class="tile t-story vid" type="button" data-day="Jueves" data-promo="Masajes" data-label="Historia animada" data-ratio="9:16" data-dl="dl/masajes-anim-v3.mp4" data-name="Neon-Barber-Jueves-Historia-animada.mp4" data-full="img/masajes-anim-v3.webp" data-video="vid/masajes-v3.mp4" aria-label="Abrir la historia animada de Masajes del jueves">
+        <img src="img/masajes-anim-t-v3.webp" width="450" height="800" alt="Historia animada de Masajes, todos los jueves: relajante $600, descontracturante $800" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
   </div>
@@ -238,14 +238,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   <div class="wrap">
     <div class="dh"><h2>Viernes</h2><p class="pn"><b>Padre e Hijo</b><span class="price">Corte para los dos $399</span></p></div>
     <div class="grid">
-      <button class="tile t-post" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Post" data-ratio="4:5" data-dl="dl/padre-hijo-post.png" data-name="Neon-Barber-Viernes-Post.png" data-full="img/padre-hijo-post.webp" aria-label="Abrir el post de Padre e Hijo del viernes">
-        <img src="img/padre-hijo-post-t.webp" width="640" height="800" alt="Post de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
+      <button class="tile t-post" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Post" data-ratio="4:5" data-dl="dl/padre-hijo-post-v3.png" data-name="Neon-Barber-Viernes-Post.png" data-full="img/padre-hijo-post-v3.webp" aria-label="Abrir el post de Padre e Hijo del viernes">
+        <img src="img/padre-hijo-post-t-v3.webp" width="640" height="800" alt="Post de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Post</span>
       </button>
-      <button class="tile t-story" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia" data-ratio="9:16" data-dl="dl/padre-hijo-story.png" data-name="Neon-Barber-Viernes-Historia.png" data-full="img/padre-hijo-story.webp" aria-label="Abrir la historia de Padre e Hijo del viernes">
-        <img src="img/padre-hijo-story-t.webp" width="450" height="800" alt="Historia de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
+      <button class="tile t-story" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia" data-ratio="9:16" data-dl="dl/padre-hijo-story-v3.png" data-name="Neon-Barber-Viernes-Historia.png" data-full="img/padre-hijo-story-v3.webp" aria-label="Abrir la historia de Padre e Hijo del viernes">
+        <img src="img/padre-hijo-story-t-v3.webp" width="450" height="800" alt="Historia de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><span class="tag">Historia</span>
       </button>
-      <button class="tile t-story vid" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia animada" data-ratio="9:16" data-dl="dl/padre-hijo-anim.mp4" data-name="Neon-Barber-Viernes-Historia-animada.mp4" data-full="img/padre-hijo-anim.webp" data-video="vid/padre-hijo.mp4" aria-label="Abrir la historia animada de Padre e Hijo del viernes">
-        <img src="img/padre-hijo-anim-t.webp" width="450" height="800" alt="Historia animada de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
+      <button class="tile t-story vid" type="button" data-day="Viernes" data-promo="Padre e Hijo" data-label="Historia animada" data-ratio="9:16" data-dl="dl/padre-hijo-anim-v3.mp4" data-name="Neon-Barber-Viernes-Historia-animada.mp4" data-full="img/padre-hijo-anim-v3.webp" data-video="vid/padre-hijo-v3.mp4" aria-label="Abrir la historia animada de Padre e Hijo del viernes">
+        <img src="img/padre-hijo-anim-t-v3.webp" width="450" height="800" alt="Historia animada de Padre e Hijo, corte para los dos todos los viernes en $399" draggable="false" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" tabindex="-1"></video><span class="bigplay"><svg><use href="#i-play"/></svg></span><span class="tag"><svg><use href="#i-play"/></svg>Animada</span>
       </button>
     </div>
   </div>
@@ -292,7 +292,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 max(44px,
   var toastEl=$('#toast');
   function say(msg,ms){clearTimeout(toastT);toastEl.textContent=msg;toastEl.hidden=false;toastT=setTimeout(function(){toastEl.hidden=true},ms||2600)}
   function linkSave(url,name){var a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000)}
-  var ZIP_URL='dl/Neon-Barber-Promos.zip', ZIP_NAME='Neon-Barber-Promos.zip', crcT=null;
+  var ZIP_URL='dl/Neon-Barber-Promos-v3.zip', ZIP_NAME='Neon-Barber-Promos.zip', crcT=null;
   function crc32(u){if(!crcT){crcT=[];for(var n=0,c;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<u.length;i++)c2=crcT[(c2^u[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
   /* ZIP sin comprimir (png y mp4 ya vienen comprimidos), armado pieza por pieza para no llenar la memoria. */
   function makeZip(files){
